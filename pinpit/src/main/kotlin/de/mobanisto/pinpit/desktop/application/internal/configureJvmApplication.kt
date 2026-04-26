@@ -766,6 +766,7 @@ internal fun JvmApplicationContext.configurePlatformSettings(
         packageTask.debCopyright.set(linux.debCopyright)
         packageTask.debLauncher.set(linux.debLauncher)
         packageTask.depends.set(deb.depends)
+        packageTask.arch.set(deb.arch)
     }
 }
 
@@ -792,6 +793,7 @@ internal fun JvmApplicationContext.configurePlatformSettings(
         packageTask.iconFile.set(win.iconFile.orElse(unpackDefaultResources.flatMap { it.resources.windowsIcon }))
         packageTask.bitmapBanner.set(msi.bitmapBanner)
         packageTask.bitmapDialog.set(msi.bitmapDialog)
+        packageTask.addRunAfterInstall.set(msi.addRunAfterInstall)
     }
 }
 

@@ -112,6 +112,10 @@ abstract class PackageDebTask @Inject constructor(
     @get:Optional
     val depends: ListProperty<String> = objects.listProperty(String::class.java)
 
+    @get:Input
+    @get:Optional
+    val arch: Property<String> = objects.notNullProperty()
+
     private lateinit var jvmRuntimeInfo: JvmRuntimeProperties
 
     @get:Internal
@@ -167,6 +171,7 @@ abstract class PackageDebTask @Inject constructor(
             debPostInst.orNull?.asPath(),
             debPreRm.orNull?.asPath(),
             debPostRm.orNull?.asPath(),
+            arch.get()
         )
         packager.createPackage()
     }
